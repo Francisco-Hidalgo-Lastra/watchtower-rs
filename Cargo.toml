@@ -1,0 +1,21 @@
+[package]
+name = "watchtower"
+version = "0.1.0"
+edition = "2024"
+description = "A desktop GUI for watching and controlling systemd services"
+
+[dependencies]
+anyhow = "1"
+eframe = { version = "0.37", features = ["persistence"] }
+egui = "0.37"
+egui_extras = "0.37"
+env_logger = "0.11"
+log = "0.4"
+notify-rust = "4"
+serde = { version = "1", features = ["derive"] }
+zbus = "5"
+
+# Optimize dependencies even in dev builds so egui stays snappy; our crate stays at
+# opt-level 0 for fast incremental rebuilds.
+[profile.dev.package."*"]
+opt-level = 2
